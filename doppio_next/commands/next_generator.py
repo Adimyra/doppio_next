@@ -381,6 +381,25 @@ class NextSPAGenerator:
             content = content.replace("__SOCKET_PORT__", str(self.socket_port))
             (self.spa_path / "next.config.ts").write_text(content)
 
+        # Add appAsset helper to utils.ts (created by shadcn, needs this function)
+        utils_path = self.spa_path / "src/lib/utils.ts"
+        if utils_path.exists():
+            content = utils_path.read_text()
+            if "appAsset" not in content:
+                app_asset_fn = f'''
+
+/** URL of a static image shipped in {self.spa_name}/public/images — the export is
+ *  served by Frappe from /assets, while `next dev` serves it under the
+ *  /{self.spa_name} basePath. */
+export function appAsset(name: string): string {{
+  return process.env.NODE_ENV === "production"
+    ? `/assets/{self.app}/{self.spa_name}/images/${{name}}`
+    : `/{self.spa_name}/images/${{name}}`;
+}}
+'''
+                content += app_asset_fn
+                utils_path.write_text(content)
+
     def patch_spa_package_json(self):
         package_json_path = self.spa_path / "package.json"
         data = json.loads(package_json_path.read_text())
