@@ -14,9 +14,39 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Build-time defaults baked into every exported page — RouteSeo then
+ *  refines title/description/OG per page at runtime (Google renders JS,
+ *  and the runtime values come from AdiWebstore Settings → SEO). */
 export const metadata: Metadata = {
-  title: "__SPA__ | __APP__",
-  description: "Next.js frontend for the __APP__ Frappe app",
+  metadataBase: new URL("https://gitabookshop.com"),
+  title: {
+    default: "Gita Book Shop — Hindu Religious Books Online | धार्मिक ग्रंथ",
+    template: "%s | Gita Book Shop",
+  },
+  description:
+    "Authentic Gita Press editions of Bhagavad Gita, Ramayan, Puranas and " +
+    "karmkand granths, delivered across India. गीता, रामायण, पुराण एवं " +
+    "धार्मिक ग्रंथ — आपके द्वार तक।",
+  keywords: [
+    "Gita Press books",
+    "Bhagavad Gita hindi",
+    "Ramcharitmanas",
+    "Puran books online",
+    "Hindu religious books India",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Gita Book Shop",
+    locale: "en_IN",
+    alternateLocale: "hi_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

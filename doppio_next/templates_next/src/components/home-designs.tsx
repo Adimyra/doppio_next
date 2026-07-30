@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/lib/i18n";
 import { useState } from "react";
 import { useFrappePostCall } from "frappe-react-sdk";
 import {
@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 
 import { FadeIn, HoverLift, StaggerContainer, StaggerItem } from "@/components/motion";
+import { BookstoreHome } from "@/components/shop/bookstore-home";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -337,6 +338,12 @@ export const HOME_DESIGNS: Record<
   string,
   { name: string; description: string; Component: () => React.ReactNode }
 > = {
+  bookstore: {
+    name: "Bookstore",
+    description:
+      "Live shop home — ad slideshow, categories and latest books",
+    Component: BookstoreHome,
+  },
   ecommerce: {
     name: "Shopfront",
     description: "Store hero with a product showcase",
@@ -370,7 +377,7 @@ export function DemoBanner({ designKey }: { designKey: string }) {
   const [applied, setApplied] = useState(false);
   const [saving, setSaving] = useState(false);
   const { call: setDesign } = useFrappePostCall(
-    "__APP__.website_api.set_homepage_design"
+    "gitabook_next.website_api.set_homepage_design"
   );
   const design = HOME_DESIGNS[designKey];
 
